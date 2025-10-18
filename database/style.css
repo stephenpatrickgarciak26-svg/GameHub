@@ -1,0 +1,282 @@
+/* style.css - central stylesheet for GameHub
+   Sections:
+   1) Reset & base
+   2) Layout (header, main, sidebars)
+   3) Components (cards, forms, buttons)
+   4) Media (images / videos)
+   5) Interactive states (dropdowns, toggles)
+   6) Theme overrides (light-mode)
+*/
+
+/* 1) Reset & base ------------------------------------------------------- */
+html, body { height: 100%; }
+body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+/* 2) Layout ------------------------------------------------------------- */
+header { box-sizing: border-box; }
+main { box-sizing: border-box; }
+/* Make main fill remaining vertical space and enable column layout */
+body.flex { display:flex; flex-direction:column; min-height:100vh; }
+
+/* Sidebars */
+aside { box-sizing: border-box; }
+
+/* 3) Components --------------------------------------------------------- */
+.rounded-xl { border-radius: 12px; }
+.shadow { box-shadow: 0 6px 18px rgba(2,6,23,0.6); }
+.bg-gray-800 { background-color:#1f2937; }
+.bg-gray-700 { background-color:#374151; }
+.bg-gray-900 { background-color:#0b1220; }
+.text-gray-100 { color:#f3f4f6; }
+.text-gray-200 { color:#e5e7eb; }
+.text-gray-300 { color:#d1d5db; }
+.text-gray-400 { color:#9ca3af; }
+.text-gray-500 { color:#6b7280; }
+.text-green-400 { color:#16a34a; }
+
+/* Buttons and inputs */
+button, input[type="button"], input[type="submit"], .theme-toggle { cursor:pointer; }
+input, textarea, select { outline: none; }
+
+/* 4) Media -------------------------------------------------------------- */
+img, video { display:block; max-width:100%; height:auto; }
+.object-cover { object-fit:cover; }
+
+/* 5) Interactive states ------------------------------------------------- */
+.hidden { display:none !important; }
+.theme-switch { display:inline-flex; align-items:center; gap:0.5rem; }
+.theme-toggle { width:42px; height:24px; background:#4b5563; border-radius:9999px; position:relative; transition: background .2s; }
+.theme-toggle::after { content:''; width:18px; height:18px; background:#fff; border-radius:9999px; position:absolute; top:3px; left:3px; transition: transform .2s; }
+.theme-toggle.on { background:#16a34a; }
+.theme-toggle.on::after { transform: translateX(18px); }
+
+/* 6) Theme overrides (light-mode) -------------------------------------- */
+/* When <body> has .light-mode we adjust colors used by Tailwind classes */
+body.light-mode { background-color: #f8fafc !important; color: #111827 !important; }
+body.light-mode header, body.light-mode .bg-gray-800 { background-color: #ffffff !important; }
+body.light-mode .bg-gray-700 { background-color: #f3f4f6 !important; }
+body.light-mode .bg-gray-900 { background-color: #f8fafc !important; }
+body.light-mode .text-gray-100, body.light-mode .text-gray-200, body.light-mode .text-gray-300, body.light-mode .text-gray-400, body.light-mode .text-gray-500 { color: #374151 !important; }
+body.light-mode .text-green-400 { color: #16a34a !important; }
+body.light-mode input, body.light-mode textarea, body.light-mode select { background-color: #fff !important; color: #111827 !important; border: 1px solid #e5e7eb !important; }
+body.light-mode .shadow { box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; }
+body.light-mode .rounded-xl { background-clip: padding-box; }
+
+/* New: Reddit-inspired dark theme variables and components */
+:root{
+   --bg: #121212; /* page background */
+   --muted: #d7dadc; /* light gray text */
+   --muted-2: #9aa0a6;
+   --card: #1f2937; /* card background */
+   --accent: #0079d3; /* link/button accent */
+   --glass: rgba(255,255,255,0.03);
+}
+
+body{
+   background: var(--bg);
+   color: var(--muted);
+   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Header */
+header.site-header{ display:grid; grid-template-columns: 220px 1fr 260px; gap:16px; align-items:center; padding:14px 24px; background:transparent; border-bottom:1px solid rgba(255,255,255,0.04); overflow: visible; }
+.site-logo{ font-weight:700; font-size:20px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+.site-logo .logo-mark{ width:36px; height:36px; background:var(--card); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:var(--accent); font-weight:700; }
+.top-search{ display:flex; justify-content:center; }
+.top-search form{ width:100%; max-width:700px; }
+.top-search input[type="text"]{ width:100%; padding:10px 14px; border-radius:999px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.03); color:var(--muted); }
+.top-actions{ display:flex; justify-content:flex-end; gap:8px; align-items:center; }
+.top-actions .btn{ padding:8px 12px; border-radius:8px; border:1px solid #9aa0a6; background:transparent; color:var(--muted); }
+.top-actions .btn.accent{ background:var(--accent); color:#fff; border:none; }
+
+/* Create Post persistent button */
+.create-post-btn{ background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; box-shadow:none; }
+.create-post-btn:hover{ filter:brightness(1.03); box-shadow:none; }
+.create-post-btn .cp-icon{ display:none; font-weight:700; }
+.create-post-btn .cp-label{ font-weight:600; }
+
+@media (max-width:720px){
+   .create-post-btn{ padding:8px; border-radius:10px; }
+   .create-post-btn .cp-label{ display:none; }
+   .create-post-btn .cp-icon{ display:inline-block; }
+}
+
+/* Left nav */
+.left-nav h2{ font-size:14px; margin-bottom:8px; color:var(--muted-2); }
+.left-nav a{ display:flex; align-items:center; gap:10px; padding:8px; border-radius:8px; color:var(--muted); text-decoration:none; }
+.left-nav a:hover{ background:var(--glass); color:#fff; }
+.left-nav .icon{ width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; }
+.topics-list{ margin-top:12px; }
+.topic-toggle{ display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:8px; cursor:pointer; }
+.topic-items{ margin-top:8px; display:none; }
+.topic-items.open{ display:block; }
+
+/* Categories dropdown (behaves like Topics) */
+.category-toggle{ display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:8px; cursor:pointer; color:var(--muted-2); }
+.category-items{ margin-top:8px; display:none; }
+.category-items.open{ display:block; }
+
+/* Profile dropdown (modern Reddit-like dark style) */
+.profile-dropdown{
+   position: absolute; /* overlap content, do not affect layout */
+   top: calc(100% + 8px);
+   right: 0;
+   background:#1A1A1B; /* requested background */
+   color:#D7DADC;
+   border-radius:12px;
+   box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+   padding:8px;
+   width:240px;
+   transform: translateY(-6px);
+   opacity:0;
+   transition: opacity .18s ease, transform .18s ease;
+   pointer-events:none;
+   z-index:50;
+}
+.profile-dropdown:not(.hidden){
+   transform: translateY(0);
+   opacity:1;
+   pointer-events:auto;
+}
+.profile-dropdown .profile-info{ display:flex; gap:10px; align-items:center; padding:8px; }
+.profile-dropdown .avatar{ width:40px; height:40px; border-radius:999px; background:rgba(255,255,255,0.03); display:inline-flex; align-items:center; justify-content:center; color:var(--accent); font-weight:700; }
+.profile-dropdown .avatar img{ width:100%; height:100%; border-radius:999px; object-fit:cover; }
+.profile-dropdown .profile-meta .username{ font-weight:600; font-size:14px; color:#D7DADC; }
+.profile-dropdown .profile-meta .tagline{ font-size:12px; color:var(--muted-2); margin-top:2px; }
+.profile-dropdown .divider{ height:1px; background:rgba(255,255,255,0.06); margin:8px 0; }
+.profile-dropdown .menu-item{ display:block; padding:10px 8px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:14px; }
+.profile-dropdown .menu-item:hover, .profile-dropdown .menu-item:focus{ background:#2A2A2B; color:#fff; outline:none; }
+.profile-dropdown .menu-item.logout:hover{ color:#ff6b6b; }
+.profile-dropdown .menu-row{ display:flex; align-items:center; justify-content:space-between; padding:8px 6px; }
+.profile-dropdown .menu-row .label{ color:var(--muted); font-size:14px; }
+.profile-dropdown .theme-toggle{ /* keep existing look but adjust size to match */ width:44px; height:24px; }
+
+/* Focus ring for keyboard navigation */
+.profile-dropdown .menu-item:focus{ box-shadow: 0 0 0 3px rgba(0,121,211,0.12); }
+
+/* Create Post Modal */
+.modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; z-index:60; }
+.modal-overlay.show{ display:flex; }
+.modal{ background:#1A1A1B; color:#D7DADC; border-radius:16px; width:min(92%, 600px); max-width:95%; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,0.7); transform: translateY(8px) scale(.995); opacity:0; transition: opacity .18s ease, transform .18s ease; }
+.modal.show{ transform: translateY(0) scale(1); opacity:1; }
+.modal-header{ display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; }
+.modal-title{ font-size:16px; font-weight:600; }
+.modal-close{ background:transparent; border:none; color:var(--muted); font-size:20px; cursor:pointer; }
+.modal-tabs{ display:flex; gap:8px; margin:8px 0 12px; }
+.modal-tab{ padding:8px 12px; border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; border:1px solid transparent; }
+.modal-tab.active{ background:#2A2A2B; color:#fff; border-color:rgba(255,255,255,0.04); }
+.modal form .field{ margin-bottom:10px; }
+.modal select,.modal input[type="text"], .modal textarea{ width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04); color:var(--muted); }
+.modal textarea{ min-height:120px; resize:vertical; }
+.modal .actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+.btn-modal-cancel{ background:transparent; border:1px solid rgba(255,255,255,0.06); padding:8px 12px; border-radius:8px; color:var(--muted); }
+.btn-modal-post{ background:var(--accent); color:#fff; padding:8px 12px; border-radius:8px; border:none; }
+
+/* Popular posts cards */
+.popular-card{ background:var(--card); color:var(--muted); border-radius:12px; padding:12px; box-shadow:0 6px 18px rgba(2,6,23,0.6); }
+.popular-card:hover{ box-shadow:0 10px 26px rgba(2,6,23,0.7); transform: translateY(-2px); }
+.popular-card .community{ color:var(--muted-2); }
+.popular-card .title{ color:var(--muted); font-weight:600; }
+
+@media (max-width:720px){
+   .modal{ width:94%; }
+}
+
+/* Standardize feed post cards spacing and appearance */
+#feedContainer article, section.flex-1 > #feedContainer article, section.flex-1 article {
+   background: var(--card); /* use shared card background so it matches navigation */
+   color: var(--muted);
+   border-radius: 10px; /* 8-12px range */
+   padding: 16px; /* inner spacing */
+   margin: 12px 0; /* vertical spacing between cards (~16px desired) */
+   box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+   border: 1px solid rgba(255,255,255,0.03);
+   transition: transform .12s ease, box-shadow .12s ease;
+}
+
+#feedContainer article:hover, section.flex-1 article:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 12px 30px rgba(2,6,23,0.7);
+}
+
+#feedContainer article + article, section.flex-1 article + article {
+   margin-top: 16px; /* ensure consistent gap between stacked posts */
+}
+
+#feedContainer article img, #feedContainer article video, section.flex-1 article img, section.flex-1 article video {
+   border-radius: 8px;
+   margin-top: 12px;
+   max-height: 420px;
+   object-fit: cover;
+}
+
+/* New post entrance animation */
+.post-enter{ animation: postFadeIn 600ms cubic-bezier(.2,.9,.2,1); }
+@keyframes postFadeIn{ from{ opacity:0; transform: translateY(8px) scale(.995);} to{ opacity:1; transform: translateY(0) scale(1);} }
+
+/* Ensure the feed container keeps consistent padding on mobile */
+@media (max-width: 900px){
+   #feedContainer article, section.flex-1 article { padding: 12px; margin: 10px 0; }
+}
+
+/* Featured stories row: grid with three equal columns on desktop */
+.featured-row{
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 16px;
+   padding: 8px 2px;
+   max-width: 1100px; /* cap width so cards don't stretch too far on very wide screens */
+   margin: 0 auto;   /* center row in the page */
+   justify-items: stretch;
+}
+.featured-card{
+   background:var(--card);
+   border-radius:12px;
+   padding:12px;
+   box-shadow:0 6px 18px rgba(2,6,23,0.6);
+   display:flex;
+   flex-direction:column;
+   justify-content:space-between;
+   width:100%; /* ensure cards fill grid columns */
+}
+.featured-card img{ width:100%; height:140px; object-fit:cover; border-radius:8px; }
+.featured-card .headline{ margin-top:10px; font-weight:700; color:var(--muted); font-size:0.98rem; }
+
+/* Make featured cards clickable while preserving layout */
+.featured-card{ display:block; text-decoration:none; color:inherit; transition: transform .22s ease, box-shadow .22s ease; cursor:pointer; }
+.featured-card:hover{ transform: translateY(-6px) scale(1.02); box-shadow:0 14px 34px rgba(2,6,23,0.72); }
+
+@media (max-width:720px){
+    .featured-row{ gap:10px; }
+    .featured-card{ min-width:180px; }
+}
+
+/* Responsive featured grid: 3 columns desktop, 2 on medium, 1 on small */
+@media (max-width:1100px) {
+   .featured-row { grid-template-columns: repeat(2, 1fr); }
+   .featured-card img { height: 130px; }
+}
+@media (max-width:720px) {
+   .featured-row { grid-template-columns: 1fr; }
+   .featured-card img { height: 180px; }
+}
+
+/* Post card tweaks */
+article{ border:1px solid rgba(255,255,255,0.03); }
+
+/* Right sidebar suggestions */
+.right-suggest .community{ display:flex; gap:10px; align-items:center; padding:8px; border-radius:8px; }
+.right-suggest .community .icon{ width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.03); display:inline-flex; align-items:center; justify-content:center; }
+.see-more{ margin-top:8px; display:block; text-align:center; padding:8px; border-radius:8px; background:var(--glass); color:var(--muted); text-decoration:none; }
+
+/* ensure right sidebar sits below dropdown */
+.right-suggest{ z-index: 10; position:relative; }
+
+/* Responsive */
+@media (max-width:900px){
+   header.site-header{ grid-template-columns: 1fr; grid-auto-rows: auto; padding:12px; }
+   .top-actions{ justify-content:flex-start; }
+   .left-nav{ display:none; }
+   .right-suggest{ display:none; }
+}
+

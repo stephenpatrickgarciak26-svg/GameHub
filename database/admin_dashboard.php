@@ -124,7 +124,7 @@ $reports = $reports_stmt->fetchAll(PDO::FETCH_ASSOC);
         <h2 class="text-xl font-semibold text-green-400">Manage Users</h2>
         <a href="admin_add_user.php"
            class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded text-sm font-medium text-white transition">
-           + Add User
+           + Add Admin
         </a>
       </div>
 
@@ -149,7 +149,6 @@ $reports = $reports_stmt->fetchAll(PDO::FETCH_ASSOC);
               <th class="px-4 py-2">Email</th>
               <th class="px-4 py-2">Role</th>
               <th class="px-4 py-2">Created</th>
-              <th class="px-4 py-2">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-700">
@@ -161,8 +160,7 @@ $reports = $reports_stmt->fetchAll(PDO::FETCH_ASSOC);
               <td class="px-4 py-2"><?= htmlspecialchars($u['role']) ?></td>
               <td class="px-4 py-2"><?= htmlspecialchars($u['created_at']) ?></td>
               <td class="px-4 py-2 flex gap-2">
-                <a href="admin_edit_user.php?id=<?=$u['id']?>" class="text-yellow-400 hover:underline">Edit</a>
-                <button class="delete-user-btn text-red-400" data-user-id="<?=$u['id']?>">Delete</button>
+                
               </td>
             </tr>
             <?php endforeach; ?>
